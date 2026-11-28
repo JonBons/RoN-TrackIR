@@ -1,0 +1,17 @@
+build/
+out/
+*.zip
+*.log
+*.pdb
+*.ilk
+*.exp
+*.obj
+.vs/
+.clangd/
+*.user
+*.suo
+*.ninja
+CMakeCache.txt
+CMakeFiles/
+compile_commands.json
+third_party/
