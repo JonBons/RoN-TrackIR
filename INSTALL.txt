@@ -1,0 +1,114 @@
+RoNTrackIR - TrackIR head tracking for Ready or Not
+
+REQUIREMENTS
+- Ready or Not (tested on v1.5.3, build 142058)
+- TrackIR software and hardware
+- UE4SS 3.0.1 (the adapter is built against this version)
+
+--------------------------------------------------------------------------
+PART 1 - INSTALL UE4SS
+--------------------------------------------------------------------------
+
+1. Download UE4SS 3.0.1:
+
+   https://github.com/UE4SS-RE/RE-UE4SS/releases/tag/v3.0.1
+
+   Download the asset named:
+       UE4SS_v3.0.1.zip
+
+2. Open the game's binary folder. In Steam:
+       Ready or Not -> right-click -> Manage -> Browse local files
+   Then open:
+       ReadyOrNot\Binaries\Win64
+
+   This is the folder containing:
+       ReadyOrNotSteam-Win64-Shipping.exe
+
+   Typical full path:
+       C:\Program Files (x86)\Steam\steamapps\common\Ready Or Not\
+       ReadyOrNot\Binaries\Win64
+
+3. Extract the contents of UE4SS_v3.0.1.zip directly into that folder.
+   You should end up with these next to the game executable:
+
+       dwmapi.dll
+       UE4SS.dll
+       UE4SS-settings.ini
+       Mods\
+
+4. If you are upgrading UE4SS, replace the old UE4SS files but keep your
+   custom UE4SS-settings.ini. Also delete any old xinput1_3.dll from this
+   folder; old injector files can crash the game.
+
+5. Start Ready or Not once to verify UE4SS. A UE4SS console window should
+   appear, and this file should update:
+
+       ReadyOrNot\Binaries\Win64\UE4SS.log
+
+   Close the game after verifying.
+
+   If the game crashes at startup, open UE4SS-settings.ini and set:
+       bUseUObjectArrayCache = false
+
+   Then try again. Other mods can also cause startup crashes; disable them
+   while testing.
+
+--------------------------------------------------------------------------
+PART 2 - INSTALL RONTRACKIR
+--------------------------------------------------------------------------
+
+1. Close Ready or Not.
+
+2. Copy the Mods folder from this archive into:
+       ReadyOrNot\Binaries\Win64\
+
+   Merge it with the existing Mods folder. You should end up with:
+       Mods\RoNTrackIR\enabled.txt
+       Mods\RoNTrackIR\RONTrackIR.ini
+       Mods\RoNTrackIR\dlls\main.dll
+
+   The DLL name must remain main.dll. UE4SS 3.0.1 loads exactly
+   Mods\<ModName>\dlls\main.dll.
+
+3. Start Ready or Not in single-player.
+
+4. Check the adapter log:
+       Mods\RoNTrackIR\RONTrackIR.log
+
+   A healthy start includes:
+       tracking initialized
+       new pawn: BasePlayer_C ...
+       freelook limits: ...
+
+CONTROLS
+- F12 recaptures the TrackIR center.
+- Change RecenterKey in Mods\RoNTrackIR\RONTrackIR.ini if F12 conflicts.
+- Configuration: Mods\RoNTrackIR\RONTrackIR.ini
+- If the view is offset, center the TrackIR application while sitting in
+  your normal position, then press F12.
+
+TROUBLESHOOTING
+- No UE4SS.log or console:
+  UE4SS was not installed in the correct folder, the wrong UE4SS version
+  is installed, or anti-cheat blocked injection.
+- UE4SS loads but RoNTrackIR does not:
+  Verify enabled.txt and dlls\main.dll exist, and check UE4SS.log for the
+  mod load line.
+- The game starts but tracking does not:
+  Check Mods\RoNTrackIR\RONTrackIR.log. "NoData" means the TrackIR software
+  is not running or NPClient64.dll is not available.
+- The adapter must be rebuilt for a different UE4SS version.
+
+NOTES
+- Single-player is supported.
+- Private co-op is experimental and not yet claimed. Install the stable
+  UE4SS 3.0.1 (UE4SS_v3.0.1.zip, not the experimental build) and RoNTrackIR on
+  BOTH host and client. On the host, disable Server Side Checksum. Use only a
+  private lobby where mods are permitted. Do not use it in public or
+  anti-cheat-protected sessions.
+- Replication support is not implemented yet. For a co-op test, set
+  [Diagnostics] Enabled=true in RONTrackIR.ini and inspect RONTrackIR.log for
+  "cache changed outside adapter" and "server RPC" lines.
+- UE4SS is a third-party injector. Use it at your own risk.
+- This archive does not include UE4SS. Download it from the official release
+  link above.
