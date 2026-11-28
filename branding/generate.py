@@ -1,7 +1,8 @@
 """Generate the RoNTrackIR icon and mod-page banner.
 
 The icon is derived from the Lucide "scan-face" SVG in this directory. The
-banner is a flat wordmark rendered directly with Pillow. No image model is used.
+banner uses the project's in-game screenshot (source.jpg) with a soft gradient
+and title overlay, rendered with Pillow. No image model is used.
 """
 
 from __future__ import annotations
@@ -10,17 +11,18 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import cairosvg
-from PIL import Image, ImageDraw, ImageFont
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 HERE = Path(__file__).resolve().parent
 SOURCE_SVG = HERE / "lucide-scan-face.svg"
+SOURCE_IMAGE = HERE / "source.jpg"
 
 BG = "#0A0E12"
 GRID = "#141B23"
 BORDER = "#2A3542"
 TICK = "#3B4755"
 TEXT = "#E6E9EC"
-MUTED = "#8C9AA8"
 AMBER = "#F2A33A"
 
 
@@ -105,18 +107,40 @@ def font(name: str, size: int):
 
 def render_banner(out_png: Path) -> None:
     width, height = 1920, 1080
-    image = Image.new("RGB", (width, height), BG)
+    if SOURCE_IMAGE.exists():
+        image = Image.open(SOURCE_IMAGE).convert("RGB")
+        image = ImageOps.fit(image, (width, height), method=Image.Resampling.LANCZOS)
+    else:
+        image = Image.new("RGB", (width, height), BG)
+
+    # Soft photographic gradient: dark top-left, lighter bottom-right.
+    arr = np.asarray(image).astype(np.float32)
+    yy, xx = np.mgrid[0:height, 0:width]
+    dx = (xx - 220) / 1100.0
+    dy = (yy - 120) / 800.0
+    alpha = np.clip(0.86 - np.sqrt(dx * dx + dy * dy) * 0.86, 0.0, 0.86)
+    alpha = np.maximum(alpha, np.clip(0.45 - (xx / 1400.0) * 0.45, 0.0, 0.45))
+    tint = np.array([5, 8, 12], dtype=np.float32)
+    arr = arr * (1.0 - alpha[..., None]) + tint * alpha[..., None]
+    image = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
+
+    title = "RoNTrackIR"
+    title_font = font("bahnschrift.ttf", 150)
+    subtitle = "TrackIR 6DOF head tracking for Ready or Not"
+    subtitle_font = font("segoeui.ttf", 30)
+    x, title_y, subtitle_y = 110, 70, 270
+
+    shadow = Image.new("RGBA", image.size, (0, 0, 0, 0))
+    shadow_draw = ImageDraw.Draw(shadow)
+    shadow_draw.text((x + 3, title_y + 5), title, font=title_font, fill=(0, 0, 0, 190))
+    shadow_draw.text((x + 2, subtitle_y + 3), subtitle, font=subtitle_font, fill=(0, 0, 0, 160))
+    shadow = shadow.filter(ImageFilter.GaussianBlur(9))
+    image = Image.alpha_composite(image.convert("RGBA"), shadow).convert("RGB")
+
     draw = ImageDraw.Draw(image)
-
-    wordmark = "RoNTrackIR"
-    word_font = font("bahnschrift.ttf", 190)
-    word_width = draw.textlength(wordmark, font=word_font)
-    draw.text(((width - word_width) / 2, 420), wordmark, font=word_font, fill=TEXT)
-
-    subtitle = "TrackIR head tracking for Ready or Not"
-    subtitle_font = font("segoeui.ttf", 36)
-    subtitle_width = draw.textlength(subtitle, font=subtitle_font)
-    draw.text(((width - subtitle_width) / 2, 660), subtitle, font=subtitle_font, fill=MUTED)
+    draw.line((x, 40, x + 72, 40), fill=AMBER, width=4)
+    draw.text((x, title_y), title, font=title_font, fill=TEXT)
+    draw.text((x + 2, subtitle_y), subtitle, font=subtitle_font, fill="#D6DDE4")
 
     image.save(out_png)
 
@@ -151,3 +175,6 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+
+
