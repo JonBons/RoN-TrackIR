@@ -7,8 +7,7 @@ Assets for the RoNTrackIR mod page and repository.
 | `RoNTrackIR-icon.svg` | 1024x1024 vector icon |
 | `RoNTrackIR-icon.png` | 1024x1024 icon |
 | `RoNTrackIR-icon-512.png` | 512x512 icon |
-| `RoNTrackIR-banner-base.svg` | 1920x1080 banner background/layout source |
-| `RoNTrackIR-banner.png` | 1920x1080 banner with wordmark |
+| `RoNTrackIR-banner.png` | 1920x1080 flat wordmark banner |
 | `generate.py` | Regenerates the PNGs |
 
 ## Source icon
@@ -24,8 +23,9 @@ look. The background, tracking markers, colors, and typography are original to
 this project. No official TrackIR/NaturalPoint or Ready or Not artwork is used.
 
 The design is generated deterministically: `generate.py` parses
-`lucide-scan-face.svg` and renders the flat icon and banner with CairoSVG and
-Pillow. No image-generation model is used.
+`lucide-scan-face.svg` and renders the icon with CairoSVG, then draws the
+banner with Pillow. The banner is deliberately only a wordmark and one-line
+subtitle. No image-generation model is used.
 
 If you redistribute these assets, keep `lucide-LICENSE.txt` with them.
 
@@ -33,15 +33,15 @@ If you redistribute these assets, keep `lucide-LICENSE.txt` with them.
 
 | Use | Color |
 |---|---|
-| Background | `#080B0F` |
-| Panel | `#0E151E` |
-| Grid | `#1B2430` |
+| Background | `#0A0E12` |
+| Grid | `#141B23` |
 | Border | `#2A3542` |
-| Text | `#E8EAED` |
+| Tick marks | `#3B4755` |
+| Text | `#E6E9EC` |
 | Muted text | `#8C9AA8` |
 | Accent | `#F2A33A` |
 
-Type: Bahnschrift for the wordmark, Consolas for the technical labels.
+Type: Bahnschrift for the wordmark, Segoe UI for the subtitle.
 
 ## Regenerate
 
