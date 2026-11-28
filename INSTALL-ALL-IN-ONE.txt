@@ -6,12 +6,12 @@ REQUIREMENTS
 - TrackIR software and hardware
 
 WHAT IS IN THIS ARCHIVE
-- The unmodified official UE4SS 3.0.1 release:
+- The UE4SS 3.0.1 core files:
       dwmapi.dll
       UE4SS.dll
       UE4SS-settings.ini
-      Mods\
 - RoNTrackIR in Mods\RoNTrackIR
+- A minimal Mods\mods.txt; no example, cheat, or Lua mods are included
 - INSTALL.txt (this file)
 - LICENSE, THIRD_PARTY_NOTICES.md, licenses\UE4SS-LICENSE.txt
 - UE4SS-SOURCE.txt with the official download URL and SHA-256
@@ -85,6 +85,9 @@ TROUBLESHOOTING
 - The adapter must be rebuilt for a different UE4SS version.
 
 NOTES
+- This archive intentionally omits UE4SS's example and helper mods (console,
+  cheat, BP mod loader, and Lua helpers). Add them from the official UE4SS
+  archive if another mod needs them.
 - Single-player is supported.
 - Private co-op is experimental and not yet claimed. Install the same
   UE4SS 3.0.1 + RoNTrackIR build on BOTH host and client. On the host,

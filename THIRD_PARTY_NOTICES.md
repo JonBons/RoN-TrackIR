@@ -15,9 +15,11 @@ installed copy.
 
 UE4SS is not bundled in this repository or in the standard release archive.
 The optional all-in-one release contains the unmodified official UE4SS 3.0.1
-archive. Its MIT license and copyright notice are included in that archive at
-`licenses/UE4SS-LICENSE.txt`, and its provenance is recorded in
-`UE4SS-SOURCE.txt`.
+core files (`dwmapi.dll`, `UE4SS.dll`, `UE4SS-settings.ini`) plus
+`Mods\RoNTrackIR`. The upstream example mods, shared Lua helpers, README, and
+Changelog are omitted. Its MIT license and copyright notice are included in
+that archive at `licenses/UE4SS-LICENSE.txt`, and its provenance is recorded
+in `UE4SS-SOURCE.txt`.
 
 - Version: 3.0.1
 - Project: https://github.com/UE4SS-RE/RE-UE4SS

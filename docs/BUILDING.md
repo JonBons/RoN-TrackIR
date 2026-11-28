@@ -90,8 +90,9 @@ All-in-one archive with the official UE4SS 3.0.1 release:
 ```
 
 This verifies the pinned `UE4SS_v3.0.1.zip` SHA-256 (downloading it if needed),
-unpacks the unmodified UE4SS release, adds `Mods\RoNTrackIR`, and includes the
-UE4SS MIT license, notices, and `UE4SS-SOURCE.txt`. The output is
+extracts the UE4SS core files, removes the stock example mods, adds
+`Mods\RoNTrackIR`, and includes the UE4SS MIT license, notices, and
+`UE4SS-SOURCE.txt`. The output is
 `out\RoNTrackIR-<version>-UE4SS-3.0.1.zip`. Pass `-UE4SSZip <path>` to use a
 local copy instead of downloading.
 
@@ -104,4 +105,5 @@ local copy instead of downloading.
 - The import library and UE4SS source are development dependencies and are not
   committed. The standard release does not redistribute `UE4SS.dll`. The
   optional all-in-one release bundles the unmodified official UE4SS 3.0.1
-  archive with its MIT license; do not substitute a modified `UE4SS.dll`.
+  core binaries and settings with their MIT license, with the example mods
+  omitted; do not substitute a modified `UE4SS.dll`.

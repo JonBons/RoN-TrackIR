@@ -114,13 +114,32 @@ if (Test-Path $zip) {
 
 Expand-Archive -Path $UE4SSZip -DestinationPath $stage -Force
 
-$modDir = Join-Path $stage 'Mods\RoNTrackIR'
+# Keep the UE4SS core files only. The official archive's example mods, shared
+# Lua helpers, mods.txt, README, and Changelog are not needed by RoNTrackIR.
+$stockMods = Join-Path $stage 'Mods'
+if (Test-Path $stockMods) {
+    Remove-Item $stockMods -Recurse -Force
+}
+foreach ($extra in @('README.md', 'Changelog.md')) {
+    $extraPath = Join-Path $stage $extra
+    if (Test-Path $extraPath) {
+        Remove-Item $extraPath -Force
+    }
+}
+
+$modsDir = Join-Path $stage 'Mods'
+$modDir = Join-Path $modsDir 'RoNTrackIR'
 $dllDir = Join-Path $modDir 'dlls'
 New-Item -ItemType Directory -Path $dllDir -Force | Out-Null
 
 Copy-Item $dll (Join-Path $dllDir 'main.dll') -Force
 Copy-Item $config (Join-Path $modDir 'RONTrackIR.ini') -Force
 New-Item -ItemType File -Path (Join-Path $modDir 'enabled.txt') -Force | Out-Null
+
+@"
+; RoNTrackIR is a C++ mod and loads through Mods\RoNTrackIR\enabled.txt.
+; No Lua or example mods are included.
+"@ | Set-Content (Join-Path $modsDir 'mods.txt') -Encoding ASCII
 
 Copy-Item $install (Join-Path $stage 'INSTALL.txt') -Force
 Copy-Item $license (Join-Path $stage 'LICENSE') -Force
@@ -135,9 +154,11 @@ UE4SS version: $ue4ssVersion
 UE4SS source:  $ue4ssUrl
 UE4SS SHA-256: $ue4ssSha256
 
-The UE4SS files in this archive are the unmodified official release. The
-only additions are Mods\RoNTrackIR, INSTALL.txt, LICENSE,
-THIRD_PARTY_NOTICES.md, licenses\UE4SS-LICENSE.txt, and this file.
+The UE4SS core files (dwmapi.dll, UE4SS.dll, UE4SS-settings.ini) are the
+unmodified official 3.0.1 release. The official example Mods, shared Lua
+helpers, README.md, and Changelog.md have been removed. Additions are
+Mods\RoNTrackIR, INSTALL.txt, LICENSE, THIRD_PARTY_NOTICES.md,
+licenses\UE4SS-LICENSE.txt, and this file.
 "@ | Set-Content (Join-Path $stage 'UE4SS-SOURCE.txt') -Encoding ASCII
 
 Compress-Archive -Path (Join-Path $stage '*') -DestinationPath $zip -Force
