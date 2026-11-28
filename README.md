@@ -3,22 +3,10 @@
 TrackIR 6DOF head tracking for **Ready or Not**, with the tracking layer kept
 independent of the game.
 
-**Version 1.0.0 — single-player only.**
+**Version 1.0.0 — single-player supported.**
 
-## Status
-
-| Phase | State |
-|---|---|
-| 0 — Reconnaissance | **Complete** — see `docs/` |
-| 1 — Camera proof of concept | **Complete** — `FreeLookCache` is view-only and persisted |
-| 2 — Shared tracking core | **Working** — native NPClient provider, filtering, calibration, config, diagnostics |
-| 3 — Ready or Not adapter | **Working in single-player** — UE4SS C++ mod, in-game rotation, level transitions |
-
-The tracking core has been validated against real TrackIR 5 hardware outside the
-game. The adapter has been verified in single-player, including level switches
-and focus loss. Private co-op is experimental and not yet claimed; public
-multiplayer is not supported. See `docs/TESTING.md` for the co-op feasibility
-procedure.
+Private co-op is experimental and not yet claimed; public multiplayer is not
+supported.
 
 ## Install
 
@@ -200,11 +188,10 @@ NPClient64.dll  →  NPClientProvider  →  PoseProcessor  →  TrackingEngine  
 
 ## Known limitations
 
-- Single-player is supported. Private co-op is experimental and local-only
-  unless replication support is added; public multiplayer is not supported.
-  For co-op, install the stable UE4SS 3.0.1 on both host and client and disable
-  Server Side Checksum on the host. Do not use injected mods in
-  anti-cheat-protected public sessions.
+- Private co-op is experimental. For a co-op test, install the same UE4SS
+  3.0.1 + RoNTrackIR build on both host and client and disable Server Side
+  Checksum on the host. Do not use injected mods in anti-cheat-protected
+  public sessions.
 - Translation writes `FirstPersonCameraComponent.RelativeLocation`; it is
   experimental and off by default because it overrides crouch/ADS camera offsets.
 - The adapter widens the game's freelook limits toward ±150° yaw / ±85° pitch.
