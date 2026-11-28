@@ -45,9 +45,6 @@ INSTALL
        Mods\RoNTrackIR\RONTrackIR.ini
        Mods\RoNTrackIR\dlls\main.dll
 
-   The DLL name must remain main.dll. UE4SS 3.0.1 loads exactly
-   Mods\<ModName>\dlls\main.dll.
-
 5. Start Ready or Not in single-player.
 
 6. Check the adapter log:
@@ -85,9 +82,6 @@ TROUBLESHOOTING
 - The adapter must be rebuilt for a different UE4SS version.
 
 NOTES
-- This archive intentionally omits UE4SS's example and helper mods (console,
-  cheat, BP mod loader, and Lua helpers). Add them from the official UE4SS
-  archive if another mod needs them.
 - Single-player is supported.
 - Private co-op is experimental and not yet claimed. Install the same
   UE4SS 3.0.1 + RoNTrackIR build on BOTH host and client. On the host,
@@ -110,3 +104,6 @@ LICENSES
 - RoNTrackIR: MIT License (LICENSE).
 - UE4SS 3.0.1: MIT License (licenses\UE4SS-LICENSE.txt).
   Source: https://github.com/UE4SS-RE/RE-UE4SS/releases/tag/v3.0.1
+
+--------------------------------------------------------------------------
+AI disclaimer: This project was built with the assistance of large language models (LLMs).

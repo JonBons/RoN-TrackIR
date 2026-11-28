@@ -228,4 +228,10 @@ Start at [`docs/INDEX.md`](docs/INDEX.md).
 
 RoNTrackIR is released under the MIT License; see `LICENSE`.
 Third-party components and their terms are listed in `THIRD_PARTY_NOTICES.md`.
-NaturalPoint SDK headers, `NPClient64.dll`, and UE4SS are not redistributed.
+NaturalPoint SDK headers and `NPClient64.dll` are not redistributed. UE4SS is
+not in the standard release; the optional all-in-one archive bundles the
+official UE4SS 3.0.1 core files under its MIT license.
+
+---
+
+AI disclaimer: This project was built with the assistance of large language models (LLMs).

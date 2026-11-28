@@ -67,9 +67,6 @@ PART 2 - INSTALL RONTRACKIR
        Mods\RoNTrackIR\RONTrackIR.ini
        Mods\RoNTrackIR\dlls\main.dll
 
-   The DLL name must remain main.dll. UE4SS 3.0.1 loads exactly
-   Mods\<ModName>\dlls\main.dll.
-
 3. Start Ready or Not in single-player.
 
 4. Check the adapter log:
@@ -106,9 +103,9 @@ NOTES
   BOTH host and client. On the host, disable Server Side Checksum. Use only a
   private lobby where mods are permitted. Do not use it in public or
   anti-cheat-protected sessions.
-- Replication support is not implemented yet. For a co-op test, set
-  [Diagnostics] Enabled=true in RONTrackIR.ini and inspect RONTrackIR.log for
-  "cache changed outside adapter" and "server RPC" lines.
 - UE4SS is a third-party injector. Use it at your own risk.
 - This archive does not include UE4SS. Download it from the official release
   link above.
+
+--------------------------------------------------------------------------
+AI disclaimer: This project was built with the assistance of large language models (LLMs).
