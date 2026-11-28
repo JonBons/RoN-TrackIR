@@ -70,6 +70,7 @@ INSTALL.txt                   player setup (UE4SS + adapter)
 docs/                         building, configuration, and testing guides
 config/RONTrackIR.ini         adapter configuration (shipped)
 config/tir_diag.ini           tir_diag configuration
+branding/                     icon and mod-page banner assets
 src/TrackingCore/             portable C++20 library (no Unreal dependency)
 src/Tools/tir-diag/           hardware diagnostic CLI
 src/RoNAdapter/               UE4SS C++ mod (links TrackingCore)
