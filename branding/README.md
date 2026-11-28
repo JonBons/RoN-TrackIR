@@ -10,6 +10,7 @@ Assets for the RoNTrackIR mod page and repository.
 | `source-raw.jpg` | Original Ready or Not screenshot (HUD intact) |
 | `source.jpg` | Cleaned banner background (HUD cropped, nameplate removed) |
 | `RoNTrackIR-banner.png` | 1920x1080 screenshot banner with title overlay |
+| `RoNTrackIR-banner-1280x720.png` | 1280x720 screenshot banner with title overlay |
 | `clean_source.py` | Rebuilds `source.jpg` from `source-raw.jpg` |
 | `generate.py` | Regenerates the icon and banner |
 

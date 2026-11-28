@@ -105,8 +105,11 @@ def font(name: str, size: int):
     return ImageFont.load_default()
 
 
-def render_banner(out_png: Path) -> None:
-    width, height = 1920, 1080
+def render_banner(out_png: Path, width: int = 1920, height: int = 1080) -> None:
+    sx = width / 1920.0
+    sy = height / 1080.0
+    scale = min(sx, sy)
+
     if SOURCE_IMAGE.exists():
         image = Image.open(SOURCE_IMAGE).convert("RGB")
         image = ImageOps.fit(image, (width, height), method=Image.Resampling.LANCZOS)
@@ -116,31 +119,51 @@ def render_banner(out_png: Path) -> None:
     # Soft photographic gradient: dark top-left, lighter bottom-right.
     arr = np.asarray(image).astype(np.float32)
     yy, xx = np.mgrid[0:height, 0:width]
-    dx = (xx - 220) / 1100.0
-    dy = (yy - 120) / 800.0
+    dx = (xx - 220 * sx) / (1100.0 * sx)
+    dy = (yy - 120 * sy) / (800.0 * sy)
     alpha = np.clip(0.86 - np.sqrt(dx * dx + dy * dy) * 0.86, 0.0, 0.86)
-    alpha = np.maximum(alpha, np.clip(0.45 - (xx / 1400.0) * 0.45, 0.0, 0.45))
+    alpha = np.maximum(
+        alpha,
+        np.clip(0.45 - (xx / (1400.0 * sx)) * 0.45, 0.0, 0.45),
+    )
     tint = np.array([5, 8, 12], dtype=np.float32)
     arr = arr * (1.0 - alpha[..., None]) + tint * alpha[..., None]
     image = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8))
 
     title = "RoNTrackIR"
-    title_font = font("bahnschrift.ttf", 150)
+    title_font = font("bahnschrift.ttf", max(1, round(150 * scale)))
     subtitle = "TrackIR 6DOF head tracking for Ready or Not"
-    subtitle_font = font("segoeui.ttf", 30)
-    x, title_y, subtitle_y = 110, 70, 270
+    subtitle_font = font("segoeui.ttf", max(1, round(30 * scale)))
+    x = round(110 * sx)
+    title_y = round(70 * sy)
+    subtitle_y = round(270 * sy)
 
     shadow = Image.new("RGBA", image.size, (0, 0, 0, 0))
     shadow_draw = ImageDraw.Draw(shadow)
-    shadow_draw.text((x + 3, title_y + 5), title, font=title_font, fill=(0, 0, 0, 190))
-    shadow_draw.text((x + 2, subtitle_y + 3), subtitle, font=subtitle_font, fill=(0, 0, 0, 160))
-    shadow = shadow.filter(ImageFilter.GaussianBlur(9))
+    shadow_draw.text(
+        (x + round(3 * sx), title_y + round(5 * sy)),
+        title,
+        font=title_font,
+        fill=(0, 0, 0, 190),
+    )
+    shadow_draw.text(
+        (x + round(2 * sx), subtitle_y + round(3 * sy)),
+        subtitle,
+        font=subtitle_font,
+        fill=(0, 0, 0, 160),
+    )
+    shadow = shadow.filter(ImageFilter.GaussianBlur(max(1, round(9 * scale))))
     image = Image.alpha_composite(image.convert("RGBA"), shadow).convert("RGB")
 
     draw = ImageDraw.Draw(image)
-    draw.line((x, 40, x + 72, 40), fill=AMBER, width=4)
+    line_y = round(40 * sy)
+    draw.line(
+        (x, line_y, x + round(72 * sx), line_y),
+        fill=AMBER,
+        width=max(1, round(4 * scale)),
+    )
     draw.text((x, title_y), title, font=title_font, fill=TEXT)
-    draw.text((x + 2, subtitle_y), subtitle, font=subtitle_font, fill="#D6DDE4")
+    draw.text((x + round(2 * sx), subtitle_y), subtitle, font=subtitle_font, fill="#D6DDE4")
 
     image.save(out_png)
 
@@ -150,6 +173,7 @@ def main() -> None:
     icon_png_path = HERE / "RoNTrackIR-icon.png"
     icon_512_path = HERE / "RoNTrackIR-icon-512.png"
     banner_png_path = HERE / "RoNTrackIR-banner.png"
+    banner_720_path = HERE / "RoNTrackIR-banner-1280x720.png"
 
     icon_svg_path.write_text(icon_svg(), encoding="utf-8")
 
@@ -167,10 +191,12 @@ def main() -> None:
     )
 
     render_banner(banner_png_path)
+    render_banner(banner_720_path, 1280, 720)
 
     print(icon_png_path)
     print(icon_512_path)
     print(banner_png_path)
+    print(banner_720_path)
 
 
 if __name__ == "__main__":
