@@ -7,9 +7,11 @@ Assets for the RoNTrackIR mod page and repository.
 | `RoNTrackIR-icon.svg` | 1024x1024 vector icon |
 | `RoNTrackIR-icon.png` | 1024x1024 icon |
 | `RoNTrackIR-icon-512.png` | 512x512 icon |
-| `source.jpg` | Ready or Not screenshot used for the banner background |
+| `source-raw.jpg` | Original Ready or Not screenshot (HUD intact) |
+| `source.jpg` | Cleaned banner background (HUD cropped, nameplate removed) |
 | `RoNTrackIR-banner.png` | 1920x1080 screenshot banner with title overlay |
-| `generate.py` | Regenerates the PNGs |
+| `clean_source.py` | Rebuilds `source.jpg` from `source-raw.jpg` |
+| `generate.py` | Regenerates the icon and banner |
 
 ## Source icon
 
@@ -28,7 +30,12 @@ or Ready or Not artwork is used.
 The design is generated deterministically: `generate.py` parses
 `lucide-scan-face.svg` and renders the icon with CairoSVG. The banner uses
 `source.jpg`, the project author's in-game Ready or Not screenshot, with a
-Pillow gradient and title overlay. No image-generation model is used.
+Pillow gradient and title overlay.
+
+`source.jpg` is produced by `clean_source.py`, which crops the bottom HUD and
+inpaints the player nameplate and interaction prompt from `source-raw.jpg`.
+Its rectangles are tuned for this capture; adjust them for a different
+screenshot. No image-generation model is used.
 
 If you redistribute these assets, keep `lucide-LICENSE.txt` with them.
 
@@ -48,9 +55,14 @@ Type: Bahnschrift for the wordmark, Segoe UI for the subtitle.
 
 ## Regenerate
 
-Replace `source.jpg` with another 1920x1080 screenshot to change the banner background. Requires Python 3 with `cairosvg`, `numpy`, and `Pillow`:
+Replace `source-raw.jpg` with another 1920x1080 screenshot, then rebuild the
+clean background and the banner. Requires Python 3 with `cairosvg`, `numpy`,
+`Pillow`, and `opencv-python`:
 
 ```powershell
+python branding\clean_source.py
 python branding\generate.py
 ```
+
+If you already have a clean `source.jpg`, only `generate.py` is needed.
 
