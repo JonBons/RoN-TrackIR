@@ -74,6 +74,8 @@ is passed.
 
 ### 5. Package a release
 
+Standalone adapter archive:
+
 ```powershell
 .\scripts\package-release.ps1
 ```
@@ -81,11 +83,25 @@ is passed.
 The archive is written under `out/` and contains a `Mods\RoNTrackIR` tree that
 can be extracted directly into `ReadyOrNot\Binaries\Win64`.
 
+All-in-one archive with the official UE4SS 3.0.1 release:
+
+```powershell
+.\scripts\package-all-in-one.ps1
+```
+
+This verifies the pinned `UE4SS_v3.0.1.zip` SHA-256 (downloading it if needed),
+unpacks the unmodified UE4SS release, adds `Mods\RoNTrackIR`, and includes the
+UE4SS MIT license, notices, and `UE4SS-SOURCE.txt`. The output is
+`out\RoNTrackIR-<version>-UE4SS-3.0.1.zip`. Pass `-UE4SSZip <path>` to use a
+local copy instead of downloading.
+
 ## Notes
 
 - The adapter and UE4SS must use the same runtime (`/MD`, Release). The CMake
   target enforces the DLL runtime.
 - Rebuild the adapter after a UE4SS update or a game update that changes the
   reflected API.
-- The import library and UE4SS source are development dependencies. Do not
-  redistribute `UE4SS.dll` or the generated import library.
+- The import library and UE4SS source are development dependencies and are not
+  committed. The standard release does not redistribute `UE4SS.dll`. The
+  optional all-in-one release bundles the unmodified official UE4SS 3.0.1
+  archive with its MIT license; do not substitute a modified `UE4SS.dll`.

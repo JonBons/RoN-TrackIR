@@ -30,6 +30,10 @@ Requirements:
 
 Full UE4SS setup and troubleshooting: [`INSTALL.txt`](INSTALL.txt).
 
+An optional all-in-one archive bundles the official UE4SS 3.0.1 release with
+the adapter. If you use it, skip the UE4SS step and follow
+[`INSTALL-ALL-IN-ONE.txt`](INSTALL-ALL-IN-ONE.txt) instead.
+
 ### 1. Install UE4SS 3.0.1
 
 1. Download **`UE4SS_v3.0.1.zip`** from the official release:
