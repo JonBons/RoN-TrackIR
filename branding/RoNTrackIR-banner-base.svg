@@ -1,18 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
-  <defs>
-    <radialGradient id="bg" cx="28%" cy="46%" r="86%">
-      <stop offset="0%" stop-color="#16202B" />
-      <stop offset="55%" stop-color="#0C1219" />
-      <stop offset="100%" stop-color="#080B0F" />
-    </radialGradient>
-  </defs>
-  <rect width="1920" height="1080" fill="url(#bg)" />
-  <path d="M80 0V1080 M160 0V1080 M240 0V1080 M320 0V1080 M400 0V1080 M480 0V1080 M560 0V1080 M640 0V1080 M720 0V1080 M800 0V1080 M880 0V1080 M960 0V1080 M1040 0V1080 M1120 0V1080 M1200 0V1080 M1280 0V1080 M1360 0V1080 M1440 0V1080 M1520 0V1080 M1600 0V1080 M1680 0V1080 M1760 0V1080 M1840 0V1080 M0 80H1920 M0 160H1920 M0 240H1920 M0 320H1920 M0 400H1920 M0 480H1920 M0 560H1920 M0 640H1920 M0 720H1920 M0 800H1920 M0 880H1920 M0 960H1920 M0 1040H1920" stroke="#1B2430" stroke-width="1" opacity="0.22" />
-  <circle cx="400" cy="540" r="430" fill="#F2A33A" opacity="0.045" />
-  <rect x="110" y="250" width="580" height="580" rx="118" fill="#0E151E" stroke="#2A3542" stroke-width="3" />
-  <path d="M168 250H632" stroke="#F2A33A" stroke-width="6" stroke-linecap="round" opacity="0.9" />
-  <circle cx="400" cy="540" r="250" fill="none" stroke="#F2A33A" stroke-width="2" opacity="0.14" />
-  <g transform="translate(217.600 357.600) scale(15.20000)" fill="none" stroke="#E8EAED" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2" /><path d="M17 3h2a2 2 0 0 1 2 2v2" /><path d="M21 17v2a2 2 0 0 1-2 2h-2" /><path d="M7 21H5a2 2 0 0 1-2-2v-2" /><path d="M8 14h8" /><path d="M9 9h.01" /><path d="M15 9h.01" /></g>
-  <circle cx="400" cy="320" r="34" fill="#F2A33A" opacity="0.08" /><circle cx="400" cy="320" r="18.7" fill="#F2A33A" opacity="0.14" /><circle cx="400" cy="320" r="12" fill="#F2A33A" /><circle cx="396.4" cy="316.4" r="4.2" fill="#FFD9A0" /><circle cx="190" cy="700" r="34" fill="#F2A33A" opacity="0.08" /><circle cx="190" cy="700" r="18.7" fill="#F2A33A" opacity="0.14" /><circle cx="190" cy="700" r="12" fill="#F2A33A" /><circle cx="186.4" cy="696.4" r="4.2" fill="#FFD9A0" /><circle cx="610" cy="700" r="34" fill="#F2A33A" opacity="0.08" /><circle cx="610" cy="700" r="18.7" fill="#F2A33A" opacity="0.14" /><circle cx="610" cy="700" r="12" fill="#F2A33A" /><circle cx="606.4" cy="696.4" r="4.2" fill="#FFD9A0" />
-  <path d="M740 300V780" stroke="#F2A33A" stroke-width="2" opacity="0.35" />
+  <rect width="1920" height="1080" fill="#0A0E12" />
+  <path d="M80 0V1080 M160 0V1080 M240 0V1080 M320 0V1080 M400 0V1080 M480 0V1080 M560 0V1080 M640 0V1080 M720 0V1080 M800 0V1080 M880 0V1080 M960 0V1080 M1040 0V1080 M1120 0V1080 M1200 0V1080 M1280 0V1080 M1360 0V1080 M1440 0V1080 M1520 0V1080 M1600 0V1080 M1680 0V1080 M1760 0V1080 M1840 0V1080 M0 80H1920 M0 160H1920 M0 240H1920 M0 320H1920 M0 400H1920 M0 480H1920 M0 560H1920 M0 640H1920 M0 720H1920 M0 800H1920 M0 880H1920 M0 960H1920 M0 1040H1920" stroke="#141B23" stroke-width="1" />
+  <rect x="48" y="48" width="1824" height="984" rx="24" fill="none" stroke="#2A3542" stroke-width="2" />
+  <path d="M34 48H62M48 34V62 M1858 48H1886M1872 34V62 M34 1032H62M48 1018V1046 M1858 1032H1886M1872 1018V1046" stroke="#3B4755" stroke-width="1.5" />
+  <rect x="120" y="250" width="580" height="580" rx="16" fill="#0E151E" stroke="#2A3542" stroke-width="2" />
+  <path d="M160 250H660" stroke="#F2A33A" stroke-width="2" />
+  <g transform="translate(232.400 362.400) scale(14.80000)" fill="none" stroke="#E6E9EC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2" /><path d="M17 3h2a2 2 0 0 1 2 2v2" /><path d="M21 17v2a2 2 0 0 1-2 2h-2" /><path d="M7 21H5a2 2 0 0 1-2-2v-2" /><path d="M8 14h8" /><path d="M9 9h.01" /><path d="M15 9h.01" /></g>
+  <circle cx="410.0" cy="320" r="13" fill="#F2A33A" /><circle cx="410.0" cy="320" r="25" fill="none" stroke="#F2A33A" stroke-width="1.5" opacity="0.55" />
+  <circle cx="210" cy="760" r="13" fill="#F2A33A" /><circle cx="210" cy="760" r="25" fill="none" stroke="#F2A33A" stroke-width="1.5" opacity="0.55" />
+  <circle cx="610" cy="760" r="13" fill="#F2A33A" /><circle cx="610" cy="760" r="25" fill="none" stroke="#F2A33A" stroke-width="1.5" opacity="0.55" />
+  <path d="M744 286V794" stroke="#F2A33A" stroke-width="2" opacity="0.65" />
+  <path d="M120 900H1800" stroke="#2A3542" stroke-width="1" />
 </svg>
