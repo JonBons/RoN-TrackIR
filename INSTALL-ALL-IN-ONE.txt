@@ -1,0 +1,109 @@
+RoNTrackIR - TrackIR head tracking for Ready or Not
+ALL-IN-ONE RELEASE - RoNTrackIR 1.0.0 + UE4SS 3.0.1
+
+REQUIREMENTS
+- Ready or Not (tested on v1.5.3, build 142058)
+- TrackIR software and hardware
+
+WHAT IS IN THIS ARCHIVE
+- The unmodified official UE4SS 3.0.1 release:
+      dwmapi.dll
+      UE4SS.dll
+      UE4SS-settings.ini
+      Mods\
+- RoNTrackIR in Mods\RoNTrackIR
+- INSTALL.txt (this file)
+- LICENSE, THIRD_PARTY_NOTICES.md, licenses\UE4SS-LICENSE.txt
+- UE4SS-SOURCE.txt with the official download URL and SHA-256
+
+--------------------------------------------------------------------------
+INSTALL
+--------------------------------------------------------------------------
+
+1. Close Ready or Not.
+
+2. Open the game's binary folder. In Steam:
+       Ready or Not -> right-click -> Manage -> Browse local files
+   Then open:
+       ReadyOrNot\Binaries\Win64
+
+   This is the folder containing:
+       ReadyOrNotSteam-Win64-Shipping.exe
+
+3. If you already use UE4SS, back up your UE4SS-settings.ini first. This
+   archive contains the official default settings and will replace it.
+   If you only want the adapter and already have UE4SS configured, use the
+   normal RoNTrackIR release archive instead.
+
+4. Extract the contents of this archive directly into that folder, merging
+   with the existing Mods folder. You should end up with:
+
+       dwmapi.dll
+       UE4SS.dll
+       UE4SS-settings.ini
+       Mods\RoNTrackIR\enabled.txt
+       Mods\RoNTrackIR\RONTrackIR.ini
+       Mods\RoNTrackIR\dlls\main.dll
+
+   The DLL name must remain main.dll. UE4SS 3.0.1 loads exactly
+   Mods\<ModName>\dlls\main.dll.
+
+5. Start Ready or Not in single-player.
+
+6. Check the adapter log:
+       Mods\RoNTrackIR\RONTrackIR.log
+
+   A healthy start includes:
+       tracking initialized
+       new pawn: BasePlayer_C ... local=1
+       freelook limits: ...
+
+7. If the game crashes at startup, open UE4SS-settings.ini and set:
+       bUseUObjectArrayCache = false
+
+   Then try again. Other mods can also cause startup crashes; disable them
+   while testing.
+
+CONTROLS
+- F12 recaptures the TrackIR center.
+- Change RecenterKey in Mods\RoNTrackIR\RONTrackIR.ini if F12 conflicts.
+- Configuration: Mods\RoNTrackIR\RONTrackIR.ini
+- If the view is offset, center the TrackIR application while sitting in
+  your normal position, then press F12.
+
+TROUBLESHOOTING
+- No UE4SS.log:
+  The archive was extracted into the wrong folder, or anti-cheat blocked
+  injection. Confirm dwmapi.dll and UE4SS.dll are next to the game
+  executable.
+- UE4SS loads but RoNTrackIR does not:
+  Verify enabled.txt and dlls\main.dll exist, and check UE4SS.log for the
+  mod load line.
+- The game starts but tracking does not:
+  Check Mods\RoNTrackIR\RONTrackIR.log. "NoData" means the TrackIR software
+  is not running or NPClient64.dll is not available.
+- The adapter must be rebuilt for a different UE4SS version.
+
+NOTES
+- Single-player is supported.
+- Private co-op is experimental and not yet claimed. Install the same
+  UE4SS 3.0.1 + RoNTrackIR build on BOTH host and client. On the host,
+  disable Server Side Checksum. Use only a private lobby where mods are
+  permitted. Do not use it in public or anti-cheat-protected sessions.
+- The adapter does not add its own network RPCs; it writes only the local
+  view path. Co-op behavior is still being tested.
+- UE4SS is a third-party injector. Use it at your own risk.
+
+UNINSTALL
+- Remove Mods\RoNTrackIR.
+- To remove UE4SS as well, delete:
+      dwmapi.dll
+      UE4SS.dll
+      UE4SS-settings.ini
+      Mods\
+      UE4SS.log
+
+LICENSES
+- RoNTrackIR: MIT License (LICENSE).
+- UE4SS 3.0.1: MIT License (licenses\UE4SS-LICENSE.txt).
+  Source: https://github.com/UE4SS-RE/RE-UE4SS/releases/tag/v3.0.1

@@ -2,18 +2,31 @@
 
 RoNTrackIR itself is released under the MIT License (see `LICENSE`).
 
-This project does not distribute the following third-party software. They are
-installed separately by the user, and this project only interoperates with them.
+The standard release does not distribute the following third-party software.
+They are installed separately by the user, and this project only interoperates
+with them. The optional all-in-one release is the exception: it bundles the
+unmodified official UE4SS 3.0.1 release under its MIT license.
 
 ## UE4SS
 
 The in-game adapter is a UE4SS C++ mod. It is built against the public UE4SS
 3.0.1 headers and the `UE4SS.dll` import library generated from the user's
-installed copy. UE4SS is not bundled in this repository or in the release
-archive.
+installed copy.
 
+UE4SS is not bundled in this repository or in the standard release archive.
+The optional all-in-one release contains the unmodified official UE4SS 3.0.1
+archive. Its MIT license and copyright notice are included in that archive at
+`licenses/UE4SS-LICENSE.txt`, and its provenance is recorded in
+`UE4SS-SOURCE.txt`.
+
+- Version: 3.0.1
 - Project: https://github.com/UE4SS-RE/RE-UE4SS
-- License: MIT (see the UE4SS repository for the current copyright notice)
+- Release: https://github.com/UE4SS-RE/RE-UE4SS/releases/tag/v3.0.1
+- SHA-256 of `UE4SS_v3.0.1.zip`:
+  `4B47D4BCEDDD2F561A4E395BFA00924CCFC945AF576A2D0C613E6537846C57EC`
+- License: MIT (Copyright (c) 2022 Narknon; full text in
+  `licenses/UE4SS-LICENSE.txt`). The official UE4SS archive also contains its
+  own bundled components; their terms are governed by the UE4SS distribution.
 
 ## NaturalPoint TrackIR SDK / NPClient64.dll
 
